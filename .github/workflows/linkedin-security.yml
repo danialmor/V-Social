@@ -1,0 +1,11 @@
+name: LinkedIn security
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: node --test tests/linkedin-oauth.test.mjs
